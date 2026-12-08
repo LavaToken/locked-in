@@ -1,0 +1,60 @@
+body { width: 360px; min-height: 420px; }
+
+header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px; }
+h1 { font-size: 15px; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 13px; margin: 18px 0 4px; }
+h2:first-child { margin-top: 4px; }
+code { font-family: var(--mono); font-size: 12px; background: var(--surface); padding: 1px 4px; border-radius: 4px; }
+
+.pill { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--surface); color: var(--muted); }
+.pill.on { background: var(--accent-soft); color: var(--accent); }
+
+nav { display: flex; gap: 2px; padding: 0 12px; border-bottom: 1px solid var(--border); }
+nav button { border: none; background: none; border-radius: 0; padding: 8px 10px; color: var(--muted); border-bottom: 2px solid transparent; }
+nav button:hover:not(:disabled) { background: none; color: var(--text); }
+nav button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+
+.panel { padding: 12px 16px 16px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.center { text-align: center; }
+.row { display: flex; gap: 8px; margin: 8px 0; }
+.row.end { justify-content: flex-end; }
+
+.banner { margin: 10px 16px 0; padding: 8px 10px; border-radius: 8px; font-size: 12px; background: var(--warn-bg); color: var(--warn-text); }
+.banner.error { background: var(--danger-soft); color: var(--danger); }
+
+.durations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.dur { padding: 16px 0; font-size: 22px; font-weight: 700; display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.dur span { font-size: 11px; font-weight: 500; color: var(--muted); }
+.dur:hover:not(:disabled) { border-color: var(--accent); }
+
+.countdown { font-size: 52px; font-weight: 700; text-align: center; letter-spacing: -0.02em; margin: 20px 0 0; font-variant-numeric: tabular-nums; }
+
+.list { list-style: none; margin: 6px 0 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); max-height: 150px; overflow-y: auto; }
+.list:empty { display: none; }
+.list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 6px 6px 10px; border-bottom: 1px solid var(--border); }
+.list li:last-child { border-bottom: none; }
+.list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 12.5px; }
+.list li button { border: none; background: none; padding: 2px 8px; color: var(--muted); font-size: 16px; line-height: 1; }
+.list li button:hover:not(:disabled) { color: var(--danger); background: var(--danger-soft); }
+
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tile { background: var(--surface); border-radius: var(--radius); padding: 12px; }
+.tile-num { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 110px; margin-top: 8px; }
+.bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 3px; font-size: 11px; color: var(--muted); }
+.bar .fill { width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 2px; }
+.bar .n { color: var(--text); font-variant-numeric: tabular-nums; }
+
+.toggle { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.toggle input { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+
+.challenge { position: fixed; inset: 0; background: color-mix(in srgb, var(--bg) 70%, transparent); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.challenge-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+.challenge-card h2 { margin-top: 0; }
+/* The phrase can't be selected, so it can't be copied and pasted back. */
+.phrase { font-family: var(--mono); font-size: 13px; background: var(--surface); padding: 10px; border-radius: 8px; user-select: none; -webkit-user-select: none; cursor: default; }
+.phrase .ok { color: var(--ok); }
+.phrase .bad { color: var(--danger); text-decoration: underline; }

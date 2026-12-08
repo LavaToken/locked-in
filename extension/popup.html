@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus Blocker</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Focus Blocker</h1>
+    <span id="status-pill" class="pill">Idle</span>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="focus" aria-selected="true">Focus</button>
+    <button role="tab" data-tab="sites">Sites</button>
+    <button role="tab" data-tab="stats">Stats</button>
+    <button role="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <!-- Focus -->
+  <section id="tab-focus" class="panel">
+    <div id="idle-view">
+      <p class="muted">Start a session to block your list until the timer ends.</p>
+      <div class="durations">
+        <button class="dur" data-min="25">25<span>min</span></button>
+        <button class="dur" data-min="50">50<span>min</span></button>
+        <button class="dur" data-min="90">90<span>min</span></button>
+      </div>
+      <form id="custom-form" class="row">
+        <input id="custom-min" type="number" min="1" max="600" step="1" placeholder="Custom minutes" aria-label="Custom minutes">
+        <button type="submit" class="primary">Start</button>
+      </form>
+    </div>
+
+    <div id="active-view" hidden>
+      <div class="countdown" id="countdown">--:--</div>
+      <p class="muted center" id="ends-at"></p>
+      <div class="center">
+        <button id="end-early" class="danger">End session early</button>
+        <p id="hardlock-note" class="muted small" hidden>Hard lock is on. This session can’t be ended early.</p>
+      </div>
+    </div>
+
+    <p id="always-on-note" class="muted small center" hidden>Always-on blocking is enabled in Settings.</p>
+  </section>
+
+  <!-- Sites -->
+  <section id="tab-sites" class="panel" hidden>
+    <h2>Blocked sites</h2>
+    <p class="muted small">Subdomains are blocked too (youtube.com covers m.youtube.com).</p>
+    <form id="block-form" class="row">
+      <input id="block-input" type="text" placeholder="e.g. netflix.com" autocomplete="off" spellcheck="false" aria-label="Domain to block">
+      <button type="submit" class="primary">Add</button>
+    </form>
+    <ul id="block-list" class="list"></ul>
+
+    <h2>Allowed exceptions</h2>
+    <p class="muted small">URL prefixes that stay open even when their site is blocked, e.g. <code>linkedin.com/jobs</code> or a lecture at <code>youtube.com/watch?v=…</code>.</p>
+    <form id="allow-form" class="row">
+      <input id="allow-input" type="text" placeholder="e.g. linkedin.com/jobs" autocomplete="off" spellcheck="false" aria-label="URL prefix to allow">
+      <button type="submit">Add</button>
+    </form>
+    <ul id="allow-list" class="list"></ul>
+  </section>
+
+  <!-- Stats -->
+  <section id="tab-stats" class="panel" hidden>
+    <div class="tiles">
+      <div class="tile"><div class="tile-num" id="stat-blocked-today">0</div><div class="muted small">blocked today</div></div>
+      <div class="tile"><div class="tile-num" id="stat-week-focus">0m</div><div class="muted small">focused this week</div></div>
+    </div>
+    <h2>Blocked attempts, last 7 days</h2>
+    <div id="bars" class="bars" role="img" aria-label="Blocked attempts per day"></div>
+    <p class="muted small">Stats are kept per device and aren’t synced.</p>
+  </section>
+
+  <!-- Settings -->
+  <section id="tab-settings" class="panel" hidden>
+    <label class="toggle">
+      <input type="checkbox" id="set-always-on">
+      <span><strong>Always on</strong><br><span class="muted small">Block your list all the time, not just during sessions.</span></span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="set-hard-lock">
+      <span><strong>Hard lock</strong><br><span class="muted small">Sessions can’t be ended early, and your rules can’t be loosened until the timer runs out.</span></span>
+    </label>
+    <p id="sync-status" class="muted small"></p>
+  </section>
+
+  <!-- Friction challenge (overlays the popup) -->
+  <div id="challenge" class="challenge" hidden>
+    <div class="challenge-card">
+      <h2 id="challenge-title">Type this to continue</h2>
+      <p class="muted small" id="challenge-why"></p>
+      <p class="phrase" id="challenge-phrase" aria-live="polite"></p>
+      <input id="challenge-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the phrase exactly">
+      <p class="muted small" id="challenge-progress"></p>
+      <div class="row end">
+        <button id="challenge-cancel">Never mind</button>
+        <button id="challenge-confirm" class="danger" disabled>Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/api.js"></script>
+  <script src="lib/domains.js"></script>
+  <script src="lib/storage.js"></script>
+  <script src="lib/common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

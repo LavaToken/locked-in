@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+# Xcode per-user and build output
+safari/**/xcuserdata/
+safari/**/DerivedData/
+safari/**/build/
+*.xcuserstate
+# Never commit an extension private key if you ever pack a .crx
+*.pem

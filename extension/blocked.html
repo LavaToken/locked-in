@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocked · Focus Blocker</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true"></div>
+    <p class="eyebrow">Blocked</p>
+    <h1 id="site">this site</h1>
+    <div id="timer-block">
+      <div class="time" id="remaining">--:--</div>
+      <p class="muted" id="remaining-label">left in your focus session</p>
+    </div>
+    <p><a id="go-back" class="go" hidden>Continue to the site</a></p>
+    <p class="quote" id="quote"></p>
+    <p class="muted small" id="hint">Need part of this site for school or work? Add an exception in the extension’s Sites tab.</p>
+  </main>
+  <script src="lib/api.js"></script>
+  <script src="lib/domains.js"></script>
+  <script src="lib/storage.js"></script>
+  <script src="lib/common.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>

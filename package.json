@@ -1,0 +1,14 @@
+{
+  "name": "focus-blocker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cross-browser (Chrome, Edge, Safari) MV3 focus / website blocker. The extension itself has no build step; this file only holds dev scripts.",
+  "scripts": {
+    "test": "node --test",
+    "icons": "node scripts/make-icons.js",
+    "check": "node scripts/check-manifest.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

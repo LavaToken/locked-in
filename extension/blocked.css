@@ -1,0 +1,18 @@
+html, body { height: 100%; }
+body { display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+main { max-width: 520px; width: 100%; text-align: center; }
+
+.mark {
+  width: 56px; height: 56px; margin: 0 auto 20px; border-radius: 50%;
+  border: 6px solid var(--accent);
+  box-shadow: inset 0 0 0 9px var(--bg), inset 0 0 0 30px var(--accent);
+  opacity: 0.9;
+}
+.eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin: 0; }
+h1 { font-size: clamp(26px, 6vw, 36px); margin: 4px 0 28px; letter-spacing: -0.02em; word-break: break-all; }
+.time { font-size: clamp(56px, 16vw, 88px); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+#remaining-label { margin: 8px 0 0; }
+.quote { font-size: 17px; margin: 36px auto 28px; max-width: 420px; }
+.go { display: inline-block; margin-top: 20px; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: var(--accent-contrast); font-weight: 600; text-decoration: none; }

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Blocker",
+  "short_name": "Focus Blocker",
+  "version": "1.0.0",
+  "description": "Block distracting sites during focus sessions. Friction to quit early, allowlist exceptions, and simple stats.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5uEP+y5XiIN23W2QUJ5pSTS8Ck60O+PSmFPuEICrw9Hq6VcOr2aLaW49hNnOJFHglw7vsVo0YwmJYOhIC1vLRKeqbEkvgj8nl7pxgZzbh/Ptp97SvibqpsfyJ4tQQmgSBnpyU8AnUUbtgKOGQ/+r0eciCzJIZHyXPMgbmCuk9mpbbUpI/4VE1qASIZvm+WyZvlBbABn5N4D3E1Aq1Jri43Lhw0Qf3gtXCpktzyURz8WYJCiW+6NIceglL4JCgOi/rJXsEl93OOd1OUzeaeo7T15zfnotNOtnAzfX/PvAv+pZXXaonovvsqmGcCIEv6mShTOXK/b6JI7mMQ2qzfDe1wIDAQAB",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Focus Blocker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.css",
+        "blocked.js",
+        "lib/*.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
